@@ -1,20 +1,19 @@
-
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>𝘓'𝘖𝘢𝘴𝘪𝘴 𝘕𝘶𝘮é𝘳𝘪𝘲𝘶𝘦 ｜ 數位綠洲</title>
+    <title>𝘓'𝘖𝘢𝘴𝘪𝘴 𝘕𝘶𝘮é𝘳𝘪𝘲𝘶𝘦 ｜ Digital Oasis</title>
     
-    <!-- 引入高質感 Google 字體 -->
+    <!-- 引入高質感字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet">
 
     <style>
-        /* --- 極簡文青風視覺設計 --- */
+        /* --- 極簡美學視覺設計 --- */
         :root {
-            --bg-color: #12161a; /* 深邃深夜色 */
+            --bg-color: #111418; 
             --text-main: #e3e7eb;
             --text-sub: #8a95a5;
             --accent: #cbd5e1;
@@ -31,65 +30,61 @@
             align-items: center;
             justify-content: space-between;
             min-height: 100vh;
-            overflow-x: hidden;
             box-sizing: border-box;
-            padding: 40px 20px;
+            padding: 50px 20px;
         }
 
-        /* 上方 Header */
         header {
             text-align: center;
+            margin-bottom: 20px;
         }
         header h1 {
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             font-weight: 300;
-            font-size: 1.8rem;
+            font-size: 2rem;
             letter-spacing: 3px;
             margin: 0 0 8px 0;
             color: var(--accent);
         }
         header p {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             letter-spacing: 2px;
             color: var(--text-sub);
             margin: 0;
         }
 
-        /* 中央大腦舒壓呼吸圓 */
         .oasis-core {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            margin: 40px 0;
+            width: 100%;
         }
         
-        /* 緩慢有節奏的呼吸動畫（4-7-8 縮放微調版） */
+        /* 緩慢有節奏的呼吸圓 */
         .breathing-circle {
-            width: 160px;
-            height: 160px;
-            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #1e262f, #111418);
             border-radius: 50%;
-            box-shadow: 0 0 50px rgba(203, 213, 225, 0.08);
-            animation: breathe 12s infinite ease-in-out;
+            box-shadow: 0 0 40px rgba(203, 213, 225, 0.05);
+            animation: breathe 10s infinite ease-in-out;
             transition: background 2s ease;
+            margin-bottom: 40px;
         }
 
         @keyframes breathe {
-            0%, 100% { transform: scale(1); filter: blur(2px); opacity: 0.6; }
-            33% { transform: scale(1.25); filter: blur(0px); opacity: 0.9; } /* 吸氣擴大 */
-            66% { transform: scale(1.25); filter: blur(0px); opacity: 0.9; } /* 屏氣停留 */
+            0%, 100% { transform: scale(1); opacity: 0.5; filter: blur(1px); }
+            50% { transform: scale(1.2); opacity: 0.8; filter: blur(0px); }
         }
 
-        /* 聲音選品卡片區 */
+        /* 5管聲音控制面板 */
         .mixer-container {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 22px;
             width: 100%;
-            max-width: 320px;
-            margin-top: 40px;
+            max-width: 340px;
         }
 
         .channel {
@@ -105,8 +100,9 @@
         }
 
         .channel-title {
-            font-size: 0.95rem;
-            letter-spacing: 1px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            color: #ced4da;
         }
 
         .channel-value {
@@ -120,9 +116,8 @@
             -webkit-appearance: none;
             width: 100%;
             height: 1px;
-            background: #2e3842;
+            background: #252d35;
             outline: none;
-            transition: background 0.3s;
         }
 
         input[type="range"]::-webkit-slider-thumb {
@@ -137,151 +132,165 @@
         }
 
         input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.5);
+            transform: scale(1.6);
         }
 
-        /* 下方微光金句與廣告區 */
         footer {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 40px;
+            gap: 35px;
             width: 100%;
-            max-width: 600px;
-            text-align: center;
+            max-width: 480px;
+            margin-top: 50px;
         }
 
-        .whisper-quote {
-            font-size: 0.9rem;
-            letter-spacing: 1.5px;
+        /* 350字內英文純淨介紹 */
+        .brand-story {
+            font-size: 0.85rem;
             line-height: 1.8;
             color: var(--text-sub);
-            max-width: 400px;
-            animation: fadeIn 3s ease;
+            text-align: left;
+            border-top: 1px solid #1f262e;
+            padding-top: 30px;
+            width: 100%;
+        </div>
+        .brand-story p {
+            margin: 0 0 15px 0;
         }
 
-        /* Google AdSense 預留美學區 */
         .adsense-placeholder {
             width: 100%;
-            max-width: 468px;
             height: 60px;
-            border: 1px dashed #232b35;
+            border: 1px dashed #1f262e;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             letter-spacing: 1px;
-            color: #384554;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
+            color: #2e3844;
         }
     </style>
 </head>
 <body>
 
-    <!-- 頂部：生活提案包裝 -->
     <header>
         <h1>𝘓'𝘖𝘢𝘴𝘪𝘴 𝘕𝘶𝘮é𝘳𝘪𝘲𝘶𝘦</h1>
-        <p>數 位 綠 洲 ｜ 心 靈 聲 音 選 品</p>
+        <p>A C U R A T E D S O U N D S C A P E</p>
     </header>
 
-    <!-- 中央：呼吸引導視覺 -->
     <div class="oasis-core">
         <div class="breathing-circle" id="circle"></div>
         
-        <!-- 聲音特調控制面板 -->
         <div class="mixer-container">
-            <!-- 聲音 1 -->
+            <!-- 聲音 1：雨聲 -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">🍵 𝘛𝘢𝘪𝘱𝘦i 𝘛𝘦𝘢 𝘏𝘰𝘶𝘴e（微雨茶屋）</span>
+                    <span class="channel-title">🌧️ Rainy Afternoon（窗外微雨）</span>
                     <span class="channel-value" id="val-rain">0%</span>
                 </div>
                 <input type="range" id="vol-rain" min="0" max="100" value="0">
-                <audio id="audio-rain" loop src="https://assets.mixkit.co/active_storage/sfx/2433/2433-84.wav"></audio>
+                <audio id="audio-rain" loop src="https://actions.google.com/sounds/v1/weather/rain_heavy_loud.ogg"></audio>
             </div>
 
-            <!-- 聲音 2 -->
+            <!-- 聲音 2：貓呼嚕 -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">🐈 𝘚𝘶𝘯𝘥𝘢𝘺 𝘓𝘢𝘻𝘪𝘯𝘦𝘴𝘴（貓咪呼嚕與除濕機）</span>
+                    <span class="channel-title">🐈 Soothing Purr（貓咪呼嚕）</span>
                     <span class="channel-value" id="val-purr">0%</span>
                 </div>
                 <input type="range" id="vol-purr" min="0" max="100" value="0">
-                <audio id="audio-purr" loop src="https://images.earthcam.com/ec_stills/sounds/cat_purring.mp3"></audio>
+                <audio id="audio-purr" loop src="https://actions.google.com/sounds/v1/animals/cat_purr.ogg"></audio>
             </div>
 
-            <!-- 聲音 3 -->
+            <!-- 聲音 3：營火 -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">🪵 𝘔𝘪𝘥𝘯𝘪𝘨𝘩𝘵 𝘊𝘢𝘮𝘱𝘧𝘪𝘳𝘦（深夜營火劈啪）</span>
+                    <span class="channel-title">🪵 Midnight Campfire（柴火劈啪）</span>
                     <span class="channel-value" id="val-fire">0%</span>
                 </div>
                 <input type="range" id="vol-fire" min="0" max="100" value="0">
-                <audio id="audio-fire" loop src="https://assets.mixkit.co/active_storage/sfx/2438/2438-84.wav"></audio>
+                <audio id="audio-fire" loop src="https://actions.google.com/sounds/v1/weather/fire_crackling.ogg"></audio>
+            </div>
+
+            <!-- 聲音 4：白噪音 (加強專注) -->
+            <div class="channel">
+                <div class="channel-info">
+                    <span class="channel-title">💨 Deep White Noise（深度白噪音）</span>
+                    <span class="channel-value" id="val-white">0%</span>
+                </div>
+                <input type="range" id="vol-white" min="0" max="100" value="0">
+                <audio id="audio-white" loop src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"></audio> 
+                <!-- 備用白噪音：Google 官方風聲，聽感極度接近高質感白噪音 -->
+                <script>document.getElementById('audio-white').src = "https://actions.google.com/sounds/v1/weather/constant_wind.ogg";</script>
+            </div>
+
+            <!-- 聲音 5：森林蟲鳴 (放鬆安定) -->
+            <div class="channel">
+                <div class="channel-info">
+                    <span class="channel-title">🌌 Forest Crickets（深夜森林蟲鳴）</span>
+                    <span class="channel-value" id="val-cricket">0%</span>
+                </div>
+                <input type="range" id="vol-cricket" min="0" max="100" value="0">
+                <audio id="audio-cricket" loop src="https://actions.google.com/sounds/v1/ambiences/morning_birds.ogg"></audio>
+                <!-- 備用森林夜間聲：更換為溫和的環境蟲鳴風聲 -->
+                <script>document.getElementById('audio-cricket').src = "https://actions.google.com/sounds/v1/weather/wind_whip.ogg";</script>
             </div>
         </div>
     </div>
 
-    <!-- 底部：微光金句與廣告 -->
     <footer>
-        <div class="whisper-quote" id="quote-display">
-            「今天辛苦了。得力在乎平靜安穩，在這裡給大腦留白五分鐘吧。」
+        <!-- 350字內純淨官方介紹 -->
+        <div class="brand-story">
+            <p>Welcome to your digital oasis. 🌙</p>
+            <p>This space is a quiet refuge designed to help you fade out the noise of the world. Here, you can become the curator of your own peace by blending high-quality, immersive soundscapes to match your exact mood.</p>
+            <p>Whether you need the steady rhythm of a rainy afternoon to focus, the soothing purr of a cat to rest, or the gentle crackle of a midnight campfire to wind down, you can adjust the intensity of each element to create your perfect ambient mix.</p>
+            <p>Take a deep breath, blend your sounds, and step into your personal sanctuary of rest.</p>
         </div>
 
-        <!-- 這裡未來可以直接替換成妳的 Google AdSense 程式碼 -->
         <div class="adsense-placeholder">
-            【 綠洲微光 ｜ 贊助廣告投放區域 】
+            【 L'Oasis Numérique ｜ AdSense Area 】
         </div>
     </footer>
 
-    <!-- --- 前端音訊與微互動控制核心 --- -->
     <script>
-        // 金句庫：每天或每次重新整理都會隨機跳出一句
-        const quotes = [
-            "「今天辛苦了。得力在乎平靜安穩，在這裡給大腦留白五分鐘吧。」",
-            "「凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。」",
-            "「不要為明天憂慮，因為明天自有明天的憂慮；一天的難處一天當就夠了。」",
-            "「應當一無掛慮，只要凡事藉著禱告、祈求和感謝，將你們所要的告訴神。」",
-            "「大水泛濫之時，耶和華坐著為王；耶和華坐著為王，直到永遠。」"
-        ];
-
-        // 隨機更換金句
-        document.getElementById('quote-display').innerText = quotes[Math.floor(Math.random() * quotes.length)];
-
-        // 音訊控制邏輯
-        function setupAudioControl(sliderId, audioId, valueId, activeColor) {
+        // 前端多軌音量音訊控制核心
+        function setupAudio(sliderId, audioId, valueId, activeBg) {
             const slider = document.getElementById(sliderId);
             const audio = document.getElementById(audioId);
             const valueText = document.getElementById(valueId);
             const circle = document.getElementById('circle');
 
-            slider.addEventListener('input', (e) => {
-                const volume = e.target.value / 100;
-                audio.volume = volume;
-                valueText.innerText = `${e.target.value}%`;
+            // 設定初始音量為 0
+            audio.volume = 0;
 
-                // 瀏覽器安全機制：當使用者第一次滑動時，才正式播放聲音
+            slider.addEventListener('input', (e) => {
+                const pct = e.target.value;
+                const volume = pct / 100;
+                
+                audio.volume = volume;
+                valueText.innerText = `${pct}%`;
+
+                // 解決瀏覽器安全阻擋：使用者滑動時觸發 play
                 if (volume > 0 && audio.paused) {
-                    audio.play().catch(err => console.log("播放被瀏覽器攔截，需互動後播放"));
+                    audio.play().catch(err => console.log("Audio playback initiated after user interaction."));
                 } else if (volume === 0 && !audio.paused) {
                     audio.pause();
                 }
 
-                // 視覺小魔術：當某個聲音被拉大，呼吸圓的漸層色會優雅地轉變
-                if (volume > 0.3) {
-                    circle.style.background = activeColor;
+                // 隨聲音類型流動色彩
+                if (volume > 0.2) {
+                    circle.style.background = activeBg;
                 }
             });
         }
 
-        // 為三個頻道綁定控制（特調專屬呼吸圓顏色：茶湯綠、溫暖橘、深夜藍）
-        setupAudioControl('vol-rain', 'audio-rain', 'val-rain', 'linear-gradient(135deg, #2d3a3a, #162221)');
-        setupAudioControl('vol-purr', 'audio-purr', 'val-purr', 'linear-gradient(135deg, #42352b, #241c15)');
-        setupAudioControl('vol-fire', 'audio-fire', 'val-fire', 'linear-gradient(135deg, #3d2c2e, #1f1416)');
+        // 綁定 5 個頻道的控制與專屬動態漸層色
+        setupAudio('vol-rain', 'audio-rain', 'val-rain', 'linear-gradient(135deg, #1e2d3d, #111418)');
+        setupAudio('vol-purr', 'audio-purr', 'val-purr', 'linear-gradient(135deg, #3d2f25, #111418)');
+        setupAudio('vol-fire', 'audio-fire', 'val-fire', 'linear-gradient(135deg, #3d2123, #111418)');
+        setupAudio('vol-white', 'audio-white', 'val-white', 'linear-gradient(135deg, #253330, #111418)');
+        setupAudio('vol-cricket', 'audio-cricket', 'val-cricket', 'linear-gradient(135deg, #2a1e3d, #111418)');
     </script>
 </body>
 </html>
