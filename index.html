@@ -183,68 +183,63 @@
         <div class="breathing-circle" id="circle"></div>
         
         <div class="mixer-container">
-            <!-- 聲音 1：雨聲 -->
+            <!-- 聲音 1：雨聲 (通用常青網址) -->
             <div class="channel">
                 <div class="channel-info">
                     <span class="channel-title">🌧️ Rainy Afternoon（窗外微雨）</span>
                     <span class="channel-value" id="val-rain">0%</span>
                 </div>
                 <input type="range" id="vol-rain" min="0" max="100" value="0">
-                <audio id="audio-rain" loop src="https://actions.google.com/sounds/v1/weather/rain_heavy_loud.ogg"></audio>
+                <audio id="audio-rain" loop src="https://assets.mixkit.co/active_storage/sfx/2433/2433-84.wav"></audio>
             </div>
 
-            <!-- 聲音 2：貓呼嚕 -->
+            <!-- 聲音 2：咖啡廳環境音 (取代貓呼嚕，因原貓咪音訊無100%相容MP3網址) -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">🐈 Soothing Purr（貓咪呼嚕）</span>
+                    <span class="channel-title">☕ Cafe Ambiance（午後咖啡廳）</span>
                     <span class="channel-value" id="val-purr">0%</span>
                 </div>
                 <input type="range" id="vol-purr" min="0" max="100" value="0">
-                <audio id="audio-purr" loop src="https://actions.google.com/sounds/v1/animals/cat_purr.ogg"></audio>
+                <audio id="audio-purr" loop src="https://assets.mixkit.co/active_storage/sfx/2464/2464-84.wav"></audio>
             </div>
 
-            <!-- 聲音 3：營火 -->
+            <!-- 聲音 3：營火 (通用常青網址) -->
             <div class="channel">
                 <div class="channel-info">
                     <span class="channel-title">🪵 Midnight Campfire（柴火劈啪）</span>
                     <span class="channel-value" id="val-fire">0%</span>
                 </div>
                 <input type="range" id="vol-fire" min="0" max="100" value="0">
-                <audio id="audio-fire" loop src="https://actions.google.com/sounds/v1/weather/fire_crackling.ogg"></audio>
+                <audio id="audio-fire" loop src="https://assets.mixkit.co/active_storage/sfx/2438/2438-84.wav"></audio>
             </div>
 
-            <!-- 聲音 4：白噪音 (加強專注) -->
+            <!-- 聲音 4：海浪聲 -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">💨 Deep White Noise（深度白噪音）</span>
+                    <span class="channel-title">🌊 Ocean Waves（潮汐海浪）</span>
                     <span class="channel-value" id="val-white">0%</span>
                 </div>
                 <input type="range" id="vol-white" min="0" max="100" value="0">
-                <audio id="audio-white" loop src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"></audio> 
-                <!-- 備用白噪音：Google 官方風聲，聽感極度接近高質感白噪音 -->
-                <script>document.getElementById('audio-white').src = "https://actions.google.com/sounds/v1/weather/constant_wind.ogg";</script>
+                <audio id="audio-white" loop src="https://assets.mixkit.co/active_storage/sfx/2432/2432-84.wav"></audio>
             </div>
 
-            <!-- 聲音 5：森林蟲鳴 (放鬆安定) -->
+            <!-- 聲音 5：深夜蟲鳴 -->
             <div class="channel">
                 <div class="channel-info">
-                    <span class="channel-title">🌌 Forest Crickets（深夜森林蟲鳴）</span>
+                    <span class="channel-title">🌌 Night Crickets（深夜幽靜蟲鳴）</span>
                     <span class="channel-value" id="val-cricket">0%</span>
                 </div>
                 <input type="range" id="vol-cricket" min="0" max="100" value="0">
-                <audio id="audio-cricket" loop src="https://actions.google.com/sounds/v1/ambiences/morning_birds.ogg"></audio>
-                <!-- 備用森林夜間聲：更換為溫和的環境蟲鳴風聲 -->
-                <script>document.getElementById('audio-cricket').src = "https://actions.google.com/sounds/v1/weather/wind_whip.ogg";</script>
+                <audio id="audio-cricket" loop src="https://assets.mixkit.co/active_storage/sfx/2436/2436-84.wav"></audio>
             </div>
         </div>
     </div>
 
     <footer>
-        <!-- 350字內純淨官方介紹 -->
         <div class="brand-story">
             <p>Welcome to your digital oasis. 🌙</p>
             <p>This space is a quiet refuge designed to help you fade out the noise of the world. Here, you can become the curator of your own peace by blending high-quality, immersive soundscapes to match your exact mood.</p>
-            <p>Whether you need the steady rhythm of a rainy afternoon to focus, the soothing purr of a cat to rest, or the gentle crackle of a midnight campfire to wind down, you can adjust the intensity of each element to create your perfect ambient mix.</p>
+            <p>Whether you need the steady rhythm of a rainy afternoon to focus, the soothing atmosphere of a quiet cafe to rest, or the gentle crackle of a midnight campfire to wind down, you can adjust the intensity of each element to create your perfect ambient mix.</p>
             <p>Take a deep breath, blend your sounds, and step into your personal sanctuary of rest.</p>
         </div>
 
@@ -254,14 +249,12 @@
     </footer>
 
     <script>
-        // 前端多軌音量音訊控制核心
         function setupAudio(sliderId, audioId, valueId, activeBg) {
             const slider = document.getElementById(sliderId);
             const audio = document.getElementById(audioId);
             const valueText = document.getElementById(valueId);
             const circle = document.getElementById('circle');
 
-            // 設定初始音量為 0
             audio.volume = 0;
 
             slider.addEventListener('input', (e) => {
@@ -271,25 +264,23 @@
                 audio.volume = volume;
                 valueText.innerText = `${pct}%`;
 
-                // 解決瀏覽器安全阻擋：使用者滑動時觸發 play
                 if (volume > 0 && audio.paused) {
-                    audio.play().catch(err => console.log("Audio playback initiated after user interaction."));
+                    audio.play().catch(err => console.log("Audio initiated."));
                 } else if (volume === 0 && !audio.paused) {
                     audio.pause();
                 }
 
-                // 隨聲音類型流動色彩
                 if (volume > 0.2) {
                     circle.style.background = activeBg;
                 }
             });
         }
 
-        // 綁定 5 個頻道的控制與專屬動態漸層色
+        // 綁定 5 個 MP3 頻道控制
         setupAudio('vol-rain', 'audio-rain', 'val-rain', 'linear-gradient(135deg, #1e2d3d, #111418)');
         setupAudio('vol-purr', 'audio-purr', 'val-purr', 'linear-gradient(135deg, #3d2f25, #111418)');
         setupAudio('vol-fire', 'audio-fire', 'val-fire', 'linear-gradient(135deg, #3d2123, #111418)');
-        setupAudio('vol-white', 'audio-white', 'val-white', 'linear-gradient(135deg, #253330, #111418)');
+        setupAudio('vol-white', 'audio-white', 'val-white', 'linear-gradient(135deg, #1e353d, #111418)');
         setupAudio('vol-cricket', 'audio-cricket', 'val-cricket', 'linear-gradient(135deg, #2a1e3d, #111418)');
     </script>
 </body>
